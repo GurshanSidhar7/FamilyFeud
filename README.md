@@ -1,5 +1,7 @@
 # Cousin Showdown
 
+**[Play Cousin Showdown](https://cousin-showdown.vercel.app/)** · [Join a room](https://cousin-showdown.vercel.app/join)
+
 A survey game for two teams at a time. Host from a laptop, send the public board to a TV, and optionally invite phones to buzz in. The title art, stage, lighting, animation and synthesized music are original. The 16 included surveys use simulated results.
 
 ## Play locally
