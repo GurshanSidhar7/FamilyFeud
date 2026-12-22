@@ -1,0 +1,85 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "expiry": {
+      ".indexOn": ".value",
+      ".read": "auth != null && query.orderByValue && query.limitToFirst != null && query.limitToFirst <= 25",
+      "$key": {
+        ".write": "auth != null && ((!newData.exists() && !newData.parent().parent().child('lookup').child($key).exists()) || (!data.exists() && newData.isNumber() && newData.parent().parent().child('lookup').child($key).isString() && newData.val() === newData.parent().parent().child('rooms').child(newData.parent().parent().child('lookup').child($key).val()).child('expires').val()))"
+      }
+    },
+    "lookup": {
+      "$key": {
+        ".read": "auth != null && root.child('expiry').child($key).isNumber() && root.child('expiry').child($key).val() <= now",
+        ".write": "auth != null && ((!data.exists() && newData.isString() && newData.parent().parent().child('rooms').child(newData.val()).child('cleanup').val() === $key) || (data.isString() && !newData.exists() && !newData.parent().parent().child('rooms').child(data.val()).exists() && !newData.parent().parent().child('expiry').child($key).exists()))"
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".write": "auth != null && (newData.exists() || (data.child('cleanup').isString() && !newData.parent().parent().child('lookup').child(data.child('cleanup').val()).exists())) && ((!data.exists() && $code.matches(/^[A-Z2-9]{6}$/) && newData.child('owner').val() === auth.uid && newData.child('expires').val() > now && newData.child('expires').val() <= now + 46800000) || (data.child('owner').val() === auth.uid && data.child('expires').val() > now) || (!newData.exists() && data.child('expires').val() <= now))",
+        ".validate": "newData.hasChildren(['owner','expires','secret','private','public','locked','open','epoch','left','right','lobby']) && newData.child('expires').isNumber() && newData.child('secret').isString() && newData.child('cleanup').isString() && newData.parent().parent().child('lookup').child(newData.child('cleanup').val()).val() === $code && newData.child('expires').val() === newData.parent().parent().child('expiry').child(newData.child('cleanup').val()).val() && (!data.exists() || (newData.child('cleanup').val() === data.child('cleanup').val() && newData.child('owner').val() === data.child('owner').val() && newData.child('expires').val() === data.child('expires').val() && newData.child('secret').val() === data.child('secret').val()))",
+        "cleanup": {
+          ".read": "auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid"
+        },
+        "private": {
+          ".read": "auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 4000000"
+        },
+        "public": {
+          ".read": "(auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid) || (auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val())",
+          ".validate": "newData.isString() && newData.val().length <= 50000"
+        },
+        "expires": {
+          ".read": "(auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid) || (auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val())"
+        },
+        "tickets": {
+          "$uid": {
+            ".write": "auth != null && root.child('rooms').child($code).child('expires').val() > now && $uid === auth.uid && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('locked').val() === false && newData.isString() && newData.val() === root.child('rooms').child($code).child('secret').val()"
+          }
+        },
+        "members": {
+          ".read": "(auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid) || (auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val())",
+          "$uid": {
+            ".write": "auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val() && $uid === auth.uid && newData.exists() && ((!data.exists() && root.child('rooms').child($code).child('locked').val() === false) || (data.exists() && root.child('rooms').child($code).child('lobby').val() === true && root.child('rooms').child($code).child('locked').val() === false))",
+            ".validate": "newData.hasChildren(['name','role','team']) && ((newData.child('role').val() === 'player' && (newData.child('team').val() === root.child('rooms').child($code).child('left').val() || newData.child('team').val() === root.child('rooms').child($code).child('right').val())) || ((newData.child('role').val() === 'tv' || newData.child('role').val() === 'viewer') && newData.child('team').val() === -1))",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24 && newData.val().matches(/.*[^ ].*/)"
+            },
+            "role": {
+              ".validate": "newData.isString()"
+            },
+            "team": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "displays": {
+          ".read": "auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid",
+          "$uid": {
+            "$window": {
+              ".write": "auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val() && $uid === auth.uid && root.child('rooms').child($code).child('members').child(auth.uid).child('role').val() === 'tv' && (!newData.exists() || newData.val() === true)"
+            }
+          }
+        },
+        "winner": {
+          ".read": "(auth != null && root.child('rooms').child($code).child('expires').val() > now && root.child('rooms').child($code).child('owner').val() === auth.uid) || (auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val())",
+          ".write": "auth != null && root.child('rooms').child($code).child('expires').val() > now && !root.child('rooms').child($code).child('blocked').child(auth.uid).exists() && root.child('rooms').child($code).child('tickets').child(auth.uid).val() === root.child('rooms').child($code).child('secret').val() && root.child('rooms').child($code).child('open').val() === true && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('epoch').val() === root.child('rooms').child($code).child('epoch').val() && root.child('rooms').child($code).child('members').child(auth.uid).child('role').val() === 'player' && (root.child('rooms').child($code).child('members').child(auth.uid).child('team').val() === root.child('rooms').child($code).child('left').val() || root.child('rooms').child($code).child('members').child(auth.uid).child('team').val() === root.child('rooms').child($code).child('right').val())",
+          ".validate": "newData.hasChildren(['uid','epoch'])",
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "epoch": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+dist/
+node_modules/
+.firebase/
+*-debug.log*
+test-results/
+playwright-report/
+.DS_Store

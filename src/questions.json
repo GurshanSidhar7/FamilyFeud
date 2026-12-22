@@ -1,0 +1,610 @@
+[
+  {
+    "id": "survey-1",
+    "category": "General",
+    "prompt": "Name something people do when nobody is watching.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Talk to themselves",
+        "points": 27,
+        "aliases": ""
+      },
+      {
+        "text": "Pick their nose",
+        "points": 24,
+        "aliases": ""
+      },
+      {
+        "text": "Dance",
+        "points": 18,
+        "aliases": ""
+      },
+      {
+        "text": "Fart",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "Sing",
+        "points": 10,
+        "aliases": ""
+      },
+      {
+        "text": "Check themselves out",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-2",
+    "category": "General",
+    "prompt": "Name something you should never buy second-hand.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Underwear",
+        "points": 35,
+        "aliases": ""
+      },
+      {
+        "text": "Toothbrush",
+        "points": 23,
+        "aliases": ""
+      },
+      {
+        "text": "Mattress",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "Toilet seat",
+        "points": 12,
+        "aliases": ""
+      },
+      {
+        "text": "Razor",
+        "points": 8,
+        "aliases": ""
+      },
+      {
+        "text": "Socks",
+        "points": 5,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-3",
+    "category": "General",
+    "prompt": "Name something people do when they're home alone.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Walk around naked",
+        "points": 26,
+        "aliases": ""
+      },
+      {
+        "text": "Watch TV",
+        "points": 22,
+        "aliases": ""
+      },
+      {
+        "text": "Blast music",
+        "points": 18,
+        "aliases": ""
+      },
+      {
+        "text": "Eat junk food",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "Sleep",
+        "points": 11,
+        "aliases": ""
+      },
+      {
+        "text": "Sing or dance",
+        "points": 9,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-4",
+    "category": "Punjabi Family",
+    "prompt": "Name something a Punjabi mom says when guests are coming over.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Clean the house",
+        "points": 29,
+        "aliases": ""
+      },
+      {
+        "text": "Change your clothes",
+        "points": 21,
+        "aliases": ""
+      },
+      {
+        "text": "Come downstairs and say hello",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "Put your phone away",
+        "points": 13,
+        "aliases": ""
+      },
+      {
+        "text": "Don't embarrass me",
+        "points": 11,
+        "aliases": ""
+      },
+      {
+        "text": "Help me in the kitchen",
+        "points": 9,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-5",
+    "category": "Punjabi Family",
+    "prompt": "Name something you find in almost every Punjabi household.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Pressure cooker",
+        "points": 25,
+        "aliases": ""
+      },
+      {
+        "text": "Container full of plastic bags",
+        "points": 20,
+        "aliases": ""
+      },
+      {
+        "text": "Chai / tea",
+        "points": 18,
+        "aliases": ""
+      },
+      {
+        "text": "Steel dishes",
+        "points": 15,
+        "aliases": ""
+      },
+      {
+        "text": "Pickle / achaar",
+        "points": 12,
+        "aliases": ""
+      },
+      {
+        "text": "Biscuit tin with sewing supplies",
+        "points": 10,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-6",
+    "category": "Punjabi Family",
+    "prompt": "Name a question an aunty asks at a family gathering.",
+    "active": true,
+    "answers": [
+      {
+        "text": "When are you getting married?",
+        "points": 32,
+        "aliases": ""
+      },
+      {
+        "text": "How's school going?",
+        "points": 22,
+        "aliases": ""
+      },
+      {
+        "text": "Where are you working?",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "Do you have a boyfriend/girlfriend?",
+        "points": 13,
+        "aliases": ""
+      },
+      {
+        "text": "How much do you make?",
+        "points": 9,
+        "aliases": ""
+      },
+      {
+        "text": "Have you gained/lost weight?",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-7",
+    "category": "General",
+    "prompt": "Name something that causes an argument during a game night.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Someone cheating",
+        "points": 34,
+        "aliases": ""
+      },
+      {
+        "text": "Disagreeing over the rules",
+        "points": 26,
+        "aliases": ""
+      },
+      {
+        "text": "Someone being too competitive",
+        "points": 16,
+        "aliases": ""
+      },
+      {
+        "text": "Unfair teams",
+        "points": 11,
+        "aliases": ""
+      },
+      {
+        "text": "Keeping score incorrectly",
+        "points": 8,
+        "aliases": ""
+      },
+      {
+        "text": "Someone being a sore loser",
+        "points": 5,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-8",
+    "category": "Unfiltered",
+    "prompt": "Name something you wouldn't want to hear from your surgeon.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Oops",
+        "points": 33,
+        "aliases": ""
+      },
+      {
+        "text": "Where did that come from?",
+        "points": 19,
+        "aliases": ""
+      },
+      {
+        "text": "I've never done this before",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "We're losing them",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "That's not supposed to happen",
+        "points": 10,
+        "aliases": ""
+      },
+      {
+        "text": "I'm still drunk",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-9",
+    "category": "Unfiltered",
+    "prompt": "Name something you don't want to hear from the person in the bathroom stall next to you.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Can you pass me some toilet paper?",
+        "points": 29,
+        "aliases": ""
+      },
+      {
+        "text": "Do you want to see something?",
+        "points": 21,
+        "aliases": ""
+      },
+      {
+        "text": "It's overflowing!",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "Can you give me a hand?",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "I didn't make it in time",
+        "points": 11,
+        "aliases": ""
+      },
+      {
+        "text": "That wasn't a fart",
+        "points": 8,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-10",
+    "category": "Unfiltered",
+    "prompt": "Name something people Google but would never ask another person.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Why does my poop look like that?",
+        "points": 27,
+        "aliases": ""
+      },
+      {
+        "text": "How much money does my coworker make?",
+        "points": 21,
+        "aliases": ""
+      },
+      {
+        "text": "How do I know if my breath smells?",
+        "points": 18,
+        "aliases": ""
+      },
+      {
+        "text": "Is it normal to talk to myself?",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "Can someone see if I stalk their Instagram?",
+        "points": 12,
+        "aliases": ""
+      },
+      {
+        "text": "How often should I change my underwear?",
+        "points": 8,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-11",
+    "category": "Dark Humour",
+    "prompt": "Name something you could say at a funeral that would get you kicked out.",
+    "active": true,
+    "answers": [
+      {
+        "text": "So, who's getting the inheritance?",
+        "points": 30,
+        "aliases": ""
+      },
+      {
+        "text": "I'm glad they're gone",
+        "points": 24,
+        "aliases": ""
+      },
+      {
+        "text": "They still owe me money",
+        "points": 17,
+        "aliases": ""
+      },
+      {
+        "text": "Who's next?",
+        "points": 13,
+        "aliases": ""
+      },
+      {
+        "text": "I never really liked them anyway",
+        "points": 10,
+        "aliases": ""
+      },
+      {
+        "text": "Is there an open bar?",
+        "points": 6,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-12",
+    "category": "Unfiltered",
+    "prompt": "Name something you wouldn't want your Uber driver to say.",
+    "active": true,
+    "answers": [
+      {
+        "text": "I don't have a licence",
+        "points": 28,
+        "aliases": ""
+      },
+      {
+        "text": "I'm drunk",
+        "points": 24,
+        "aliases": ""
+      },
+      {
+        "text": "My brakes aren't working",
+        "points": 19,
+        "aliases": ""
+      },
+      {
+        "text": "This is my first time driving",
+        "points": 13,
+        "aliases": ""
+      },
+      {
+        "text": "I know a shortcut",
+        "points": 9,
+        "aliases": ""
+      },
+      {
+        "text": "You look like my ex",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-13",
+    "category": "Dark Humour",
+    "prompt": "Name something that would be difficult to explain if the police found it in your trunk.",
+    "active": true,
+    "answers": [
+      {
+        "text": "A dead body",
+        "points": 33,
+        "aliases": ""
+      },
+      {
+        "text": "A large amount of cash",
+        "points": 22,
+        "aliases": ""
+      },
+      {
+        "text": "Rope and duct tape",
+        "points": 16,
+        "aliases": ""
+      },
+      {
+        "text": "Stolen merchandise",
+        "points": 12,
+        "aliases": ""
+      },
+      {
+        "text": "A mannequin",
+        "points": 10,
+        "aliases": ""
+      },
+      {
+        "text": "A live goat",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-14",
+    "category": "General",
+    "prompt": "Name something that would be a terrible thing to say during a job interview.",
+    "active": true,
+    "answers": [
+      {
+        "text": "How much vacation do I get?",
+        "points": 25,
+        "aliases": ""
+      },
+      {
+        "text": "I lied on my résumé",
+        "points": 23,
+        "aliases": ""
+      },
+      {
+        "text": "I hate working",
+        "points": 20,
+        "aliases": ""
+      },
+      {
+        "text": "What does this company do?",
+        "points": 15,
+        "aliases": ""
+      },
+      {
+        "text": "My last boss fired me",
+        "points": 10,
+        "aliases": ""
+      },
+      {
+        "text": "Can we hurry this up?",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-15",
+    "category": "Unfiltered",
+    "prompt": "Name something you would hate to find in your food halfway through eating it.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Hair",
+        "points": 34,
+        "aliases": ""
+      },
+      {
+        "text": "Cockroach",
+        "points": 24,
+        "aliases": ""
+      },
+      {
+        "text": "Fingernail",
+        "points": 15,
+        "aliases": ""
+      },
+      {
+        "text": "Worm",
+        "points": 12,
+        "aliases": ""
+      },
+      {
+        "text": "Band-Aid",
+        "points": 9,
+        "aliases": ""
+      },
+      {
+        "text": "Someone's tooth",
+        "points": 6,
+        "aliases": ""
+      }
+    ]
+  },
+  {
+    "id": "survey-16",
+    "category": "General",
+    "prompt": "Name something that's socially acceptable to do as a baby but not as an adult.",
+    "active": true,
+    "answers": [
+      {
+        "text": "Poop your pants",
+        "points": 30,
+        "aliases": ""
+      },
+      {
+        "text": "Cry when you're hungry",
+        "points": 22,
+        "aliases": ""
+      },
+      {
+        "text": "Walk around naked",
+        "points": 18,
+        "aliases": ""
+      },
+      {
+        "text": "Throw a tantrum",
+        "points": 14,
+        "aliases": ""
+      },
+      {
+        "text": "Suck your thumb",
+        "points": 9,
+        "aliases": ""
+      },
+      {
+        "text": "Have someone feed you",
+        "points": 7,
+        "aliases": ""
+      }
+    ]
+  }
+]

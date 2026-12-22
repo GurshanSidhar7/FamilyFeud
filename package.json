@@ -1,0 +1,55 @@
+{
+  "name": "cousin-showdown",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:rules": "firebase emulators:exec --project demo-showdown --only database 'node tests/permissions.mjs'",
+    "test:online": "firebase emulators:exec --project demo-showdown --only database,auth \"ONLINE=1 playwright test\""
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/bowlby-one-sc": "^5.3.1",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.95.0",
+    "motion": "^12.43.0",
+    "papaparse": "^5.7.2",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "firebase-tools": "^16.0.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "overrides": {
+    "archiver-utils": {
+      "glob": "14.0.9"
+    },
+    "exegesis": {
+      "glob": "14.0.9"
+    }
+  }
+}
