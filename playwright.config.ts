@@ -15,8 +15,16 @@ export default defineConfig({
   webServer: {
     command: online
       ? 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort'
-      : 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+      : 'vite build --outDir test-results/offline-build && vite preview --outDir test-results/offline-build --host 127.0.0.1 --port 4173 --strictPort',
     port: 4173,
-    env: { VITE_LOCAL_EMULATORS: online ? 'true' : 'false' },
+    // Neither suite should contact a live project or package its settings.
+    env: {
+      VITE_LOCAL_EMULATORS: online ? 'true' : 'false',
+      VITE_FIREBASE_API_KEY: '',
+      VITE_FIREBASE_AUTH_DOMAIN: '',
+      VITE_FIREBASE_DATABASE_URL: '',
+      VITE_FIREBASE_PROJECT_ID: '',
+      VITE_FIREBASE_APP_ID: '',
+    },
   },
 })

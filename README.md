@@ -155,7 +155,7 @@ npm run test:rules
 npm run test:online
 ```
 
-The local browser suite expects an unconfigured build. On macOS or Linux, prefix a browser command with `PW_CHROME=1` to use installed Google Chrome instead of Playwright Chromium. Run the suites sequentially because they share a preview port. Deliberate permission denials are expected in the rules test output. For interactive multiplayer rehearsal, run the following in separate terminals and open the printed local URL in separate browser profiles.
+The local browser suite builds its own offline copy under `test-results/`. Both browser suites exclude live Firebase settings, even when `.env.local` is present. On macOS or Linux, prefix a browser command with `PW_CHROME=1` to use installed Google Chrome instead of Playwright Chromium. Run the suites sequentially because they share a preview port. Deliberate permission denials are expected in the rules test output. For interactive multiplayer rehearsal, run the following in separate terminals and open the printed local URL in separate browser profiles.
 
 ```sh
 npx firebase emulators:start --project demo-showdown --only auth,database
